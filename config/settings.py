@@ -74,6 +74,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # Apps do FinanceFlow
     "apps.accounts",
+    "apps.dashboard",
 ]
 
 MIDDLEWARE = [
@@ -156,3 +157,10 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Autenticação
 # ---------------------------------------------------------------------------
 AUTH_USER_MODEL = "accounts.User"
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "dashboard:home"
+LOGOUT_REDIRECT_URL = "accounts:login"
+
+# Em desenvolvimento, e-mails aparecem no terminal em vez de serem enviados.
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+DEFAULT_FROM_EMAIL = "FinanceFlow <nao-responda@financeflow.local>"

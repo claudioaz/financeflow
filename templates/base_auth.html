@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Acesso{% endblock %} · FinanceFlow</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="brand"><span class="brand-mark">💸</span> FinanceFlow</div>
+      {% include "partials/messages.html" %}
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</body>
+</html>

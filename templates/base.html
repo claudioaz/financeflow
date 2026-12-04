@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FinanceFlow{% endblock %} · FinanceFlow</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">💸</span> FinanceFlow</div>
+
+      <nav class="nav">
+        <a href="{% url 'dashboard:home' %}"
+           class="{% if request.resolver_match.app_name == 'dashboard' %}active{% endif %}">
+          <span>📊</span> Dashboard
+        </a>
+        {# Os demais itens serão adicionados conforme criarmos cada módulo #}
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">{{ request.user.first_name }}<br>{{ request.user.email }}</div>
+        <form method="post" action="{% url 'accounts:logout' %}">
+          {% csrf_token %}
+          <button type="submit">Sair</button>
+        </form>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu">☰</button>
+        <strong>FinanceFlow</strong>
+      </header>
+
+      <main class="content">
+        {% include "partials/messages.html" %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("menu-toggle").addEventListener("click", function () {
+      document.getElementById("sidebar").classList.toggle("open");
+    });
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
