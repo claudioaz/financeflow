@@ -72,7 +72,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    # Apps do FinanceFlow serão adicionados aqui nas próximas etapas
+    # Apps do FinanceFlow
+    "apps.accounts",
 ]
 
 MIDDLEWARE = [
@@ -151,3 +152,7 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 # Outros
 # ---------------------------------------------------------------------------
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+# ---------------------------------------------------------------------------
+# Autenticação
+# ---------------------------------------------------------------------------
+AUTH_USER_MODEL = "accounts.User"
