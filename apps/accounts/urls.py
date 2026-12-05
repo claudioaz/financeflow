@@ -13,13 +13,16 @@ urlpatterns = [
         name="login",
     ),
     path("sair/", auth_views.LogoutView.as_view(), name="logout"),
+    
     path(
         "senha/recuperar/",
         auth_views.PasswordResetView.as_view(
             success_url=reverse_lazy("accounts:password_reset_done"),
+            email_template_name="registration/password_reset_email.txt",
+            subject_template_name="registration/password_reset_subject.txt",
         ),
         name="password_reset",
-    ),
+    ),    
     path(
         "senha/recuperar/enviado/",
         auth_views.PasswordResetDoneView.as_view(),
