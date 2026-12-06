@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Excluir categoria{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Excluir categoria</h1>
+</div>
+
+<div class="card form-card">
+  <p>Tem certeza de que deseja excluir a categoria <strong>{{ category.name }}</strong>?</p>
+  <p class="help-text">
+    Se ela já tiver transações, a exclusão será bloqueada. Nesse caso, prefira desativá-la.
+  </p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions">
+      <button type="submit" class="btn btn-danger">Sim, excluir</button>
+      <a href="{% url 'categories:category_list' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

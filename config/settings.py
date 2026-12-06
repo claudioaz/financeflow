@@ -75,6 +75,7 @@ INSTALLED_APPS = [
     # Apps do FinanceFlow
     "apps.accounts",
     "apps.dashboard",
+    "apps.categories",
 ]
 
 MIDDLEWARE = [

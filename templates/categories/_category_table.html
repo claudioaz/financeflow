@@ -1,0 +1,27 @@
+{% if categories %}
+<table class="table">
+  <thead>
+    <tr><th>Nome</th><th>Status</th><th class="actions-col">Ações</th></tr>
+  </thead>
+  <tbody>
+    {% for category in categories %}
+    <tr>
+      <td>{{ category.name }}</td>
+      <td>
+        {% if category.is_active %}
+          <span class="badge badge-success">Ativa</span>
+        {% else %}
+          <span class="badge badge-muted">Inativa</span>
+        {% endif %}
+      </td>
+      <td class="actions-col">
+        <a href="{% url 'categories:category_update' category.pk %}" class="btn btn-secondary btn-sm">Editar</a>
+        <a href="{% url 'categories:category_delete' category.pk %}" class="btn btn-danger btn-sm">Excluir</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">Nenhuma categoria cadastrada.</p>
+{% endif %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Categorias{% endblock %}
+
+{% block content %}
+<div class="page-header page-header-row">
+  <div>
+    <h1>Categorias</h1>
+    <p>Organize suas receitas e despesas.</p>
+  </div>
+  <a href="{% url 'categories:category_create' %}" class="btn">+ Nova categoria</a>
+</div>
+
+<div class="grid-2">
+  <section class="card">
+    <div class="card-title">
+      <h2>Despesas</h2>
+      <a href="{% url 'categories:category_create' %}?type=expense" class="btn btn-secondary btn-sm">+ Adicionar</a>
+    </div>
+    {% include "categories/_category_table.html" with categories=expense_categories %}
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <h2>Receitas</h2>
+      <a href="{% url 'categories:category_create' %}?type=income" class="btn btn-secondary btn-sm">+ Adicionar</a>
+    </div>
+    {% include "categories/_category_table.html" with categories=income_categories %}
+  </section>
+</div>
+{% endblock %}
