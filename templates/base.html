@@ -18,6 +18,10 @@
            class="{% if request.resolver_match.app_name == 'dashboard' %}active{% endif %}">
           <span>📊</span> Dashboard
         </a>
+        <a href="{% url 'transactions:transaction_list' %}"
+           class="{% if request.resolver_match.app_name == 'transactions' %}active{% endif %}">
+          <span>💳</span> Transações
+        </a>
                 <a href="{% url 'categories:category_list' %}"
            class="{% if request.resolver_match.app_name == 'categories' %}active{% endif %}">
            

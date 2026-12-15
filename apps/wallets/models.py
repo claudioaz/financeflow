@@ -50,8 +50,15 @@ class Wallet(models.Model):
     def current_balance(self):
         """Saldo atual = saldo inicial + receitas - despesas.
 
-        Por enquanto não existem transações (app criado no Passo 9),
-        então devolve apenas o saldo inicial. No Passo 9 este método
-        passa a somar as movimentações desta carteira.
+        Calculado no banco a cada consulta (nunca gravado), então editar
+        ou excluir uma transação atualiza o saldo automaticamente.
         """
-        return self.initial_balance
+        from django.db.models import Q, Sum
+
+        totals = self.transactions.aggregate(
+            income=Sum("amount", filter=Q(type="income")),
+            expense=Sum("amount", filter=Q(type="expense")),
+        )
+        income = totals["income"] or Decimal("0.00")
+        expense = totals["expense"] or Decimal("0.00")
+        return self.initial_balance + income - expense

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>{{ page_title }}</h1>
+</div>
+
+<div class="card form-card">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="message error">{{ form.non_field_errors.0 }}</div>
+    {% endif %}
+
+    {% for field in form %}
+    <div class="form-group">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% for error in field.errors %}<div class="field-errors">{{ error }}</div>{% endfor %}
+    </div>
+    {% endfor %}
+
+    <div class="form-actions">
+      <button type="submit" class="btn">Salvar</button>
+      <a href="{% url 'transactions:transaction_list' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Mostra só as categorias do tipo escolhido. A validação real é no servidor.
+  (function () {
+    const typeSelect = document.getElementById("id_type");
+    const categorySelect = document.getElementById("id_category");
+    const typeByCategory = {
+      {% for c in form.fields.category.queryset %}"{{ c.pk }}": "{{ c.type }}"{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    };
+    const allOptions = Array.from(categorySelect.options);
+
+    function refresh() {
+      const selectedType = typeSelect.value;
+      const current = categorySelect.value;
+      categorySelect.innerHTML = "";
+      allOptions.forEach(function (opt) {
+        if (!opt.value || !selectedType || typeByCategory[opt.value] === selectedType) {
+          categorySelect.appendChild(opt);
+        }
+      });
+      if (Array.from(categorySelect.options).some(function (o) { return o.value === current; })) {
+        categorySelect.value = current;
+      } else {
+        categorySelect.value = "";
+      }
+    }
+
+    typeSelect.addEventListener("change", refresh);
+    refresh();
+  })();
+</script>
+{% endblock %}

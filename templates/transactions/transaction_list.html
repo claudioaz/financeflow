@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Transações{% endblock %}
+
+{% block content %}
+<div class="page-header page-header-row">
+  <div>
+    <h1>Transações</h1>
+    <p>Todas as suas receitas e despesas.</p>
+  </div>
+  <div class="form-actions">
+    <a href="{% url 'transactions:transaction_create' %}?type=income" class="btn">+ Receita</a>
+    <a href="{% url 'transactions:transaction_create' %}?type=expense" class="btn btn-danger">+ Despesa</a>
+  </div>
+</div>
+
+<div class="summary-grid">
+  <div class="card summary-item">
+    <span class="total-label">Receitas</span>
+    <span class="summary-value income">R$ {{ summary.income|floatformat:"2g" }}</span>
+  </div>
+  <div class="card summary-item">
+    <span class="total-label">Despesas</span>
+    <span class="summary-value expense">R$ {{ summary.expense|floatformat:"2g" }}</span>
+  </div>
+  <div class="card summary-item">
+    <span class="total-label">Resultado</span>
+    <span class="summary-value {% if summary.balance < 0 %}expense{% endif %}">R$ {{ summary.balance|floatformat:"2g" }}</span>
+  </div>
+</div>
+
+<form method="get" class="card filter-bar">
+  {% if filter_form.non_field_errors %}
+    <div class="message error">{{ filter_form.non_field_errors.0 }}</div>
+  {% endif %}
+  <div class="filter-grid">
+    <div class="form-group">{{ filter_form.q.label_tag }}{{ filter_form.q }}</div>
+    <div class="form-group">{{ filter_form.type.label_tag }}{{ filter_form.type }}</div>
+    <div class="form-group">{{ filter_form.category.label_tag }}{{ filter_form.category }}</div>
+    <div class="form-group">{{ filter_form.wallet.label_tag }}{{ filter_form.wallet }}</div>
+    <div class="form-group">{{ filter_form.date_from.label_tag }}{{ filter_form.date_from }}</div>
+    <div class="form-group">{{ filter_form.date_to.label_tag }}{{ filter_form.date_to }}</div>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn">Filtrar</button>
+    <a href="{% url 'transactions:transaction_list' %}" class="btn btn-secondary">Limpar</a>
+  </div>
+</form>
+
+<div class="card table-card">
+  {% if page.object_list %}
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Data</th><th>Descrição</th><th>Categoria</th><th>Carteira</th>
+          <th class="num">Valor</th><th class="actions-col">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in page %}
+        <tr>
+          <td>{{ t.date|date:"d/m/Y" }}</td>
+          <td>{{ t.description }}</td>
+          <td>{{ t.category.name }}</td>
+          <td>{{ t.wallet.name }}</td>
+          <td class="num {% if t.type == 'income' %}income{% else %}expense{% endif %}">
+            {% if t.type == 'income' %}+{% else %}−{% endif %} R$ {{ t.amount|floatformat:"2g" }}
+          </td>
+          <td class="actions-col">
+            <a href="{% url 'transactions:transaction_update' t.pk %}" class="btn btn-secondary btn-sm">Editar</a>
+            <a href="{% url 'transactions:transaction_delete' t.pk %}" class="btn btn-danger btn-sm">Excluir</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page.has_other_pages %}
+  <nav class="pagination">
+    {% if page.has_previous %}
+      <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.previous_page_number }}" class="btn btn-secondary btn-sm">← Anterior</a>
+    {% endif %}
+    <span>Página {{ page.number }} de {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}
+      <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.next_page_number }}" class="btn btn-secondary btn-sm">Próxima →</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+  <p class="empty">Nenhuma transação encontrada.</p>
+  {% endif %}
+</div>
+{% endblock %}

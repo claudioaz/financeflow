@@ -251,3 +251,23 @@ a:hover { text-decoration: underline; }
 .wallet-head h2 { margin: 0; font-size: 1.1rem; }
 .wallet-type { margin: 4px 0 12px; color: var(--text-muted); font-size: 0.9rem; }
 .wallet-balance { margin: 0; font-size: 1.5rem; font-weight: 700; }
+/* ---------- Transações ---------- */
+.summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.summary-item { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; }
+.summary-value { font-size: 1.4rem; font-weight: 700; }
+.income { color: var(--success); }
+.expense { color: var(--danger); }
+
+.filter-bar { margin-bottom: 20px; }
+.filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.filter-grid label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 6px; }
+
+.table-card { padding: 8px 16px; }
+.table-scroll { overflow-x: auto; }
+.table .num, .table th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.pagination { display: flex; justify-content: center; align-items: center; gap: 16px; padding: 16px 0 8px; color: var(--text-muted); font-size: 0.9rem; }
+
+@media (max-width: 900px) {
+  .summary-grid { grid-template-columns: 1fr; }
+}

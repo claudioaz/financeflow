@@ -77,6 +77,7 @@ INSTALLED_APPS = [
     "apps.dashboard",
     "apps.categories",
     "apps.wallets",
+    "apps.transactions",
 ]
 
 MIDDLEWARE = [
