@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Carteiras{% endblock %}
+
+{% block content %}
+<div class="page-header page-header-row">
+  <div>
+    <h1>Carteiras</h1>
+    <p>Suas contas e seus saldos em um só lugar.</p>
+  </div>
+  <a href="{% url 'wallets:wallet_create' %}" class="btn">+ Nova carteira</a>
+</div>
+
+<div class="card total-card">
+  <span class="total-label">Saldo total (carteiras ativas)</span>
+  <span class="total-value {% if total_balance < 0 %}negative{% endif %}">
+    R$ {{ total_balance|floatformat:"2g" }}
+  </span>
+</div>
+
+{% if wallets %}
+<div class="wallet-grid">
+  {% for wallet in wallets %}
+  <article class="card wallet-card {% if not wallet.is_active %}inactive{% endif %}">
+    <div class="wallet-head">
+      <h2>{{ wallet.name }}</h2>
+      {% if wallet.is_active %}
+        <span class="badge badge-success">Ativa</span>
+      {% else %}
+        <span class="badge badge-muted">Inativa</span>
+      {% endif %}
+    </div>
+    <p class="wallet-type">{{ wallet.get_type_display }}</p>
+    <p class="wallet-balance {% if wallet.current_balance < 0 %}negative{% endif %}">
+      R$ {{ wallet.current_balance|floatformat:"2g" }}
+    </p>
+    <p class="help-text">Saldo inicial: R$ {{ wallet.initial_balance|floatformat:"2g" }}</p>
+    <div class="form-actions">
+      <a href="{% url 'wallets:wallet_update' wallet.pk %}" class="btn btn-secondary btn-sm">Editar</a>
+      <a href="{% url 'wallets:wallet_delete' wallet.pk %}" class="btn btn-danger btn-sm">Excluir</a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card">
+  <p class="empty">Nenhuma carteira cadastrada. Crie a primeira para começar.</p>
+</div>
+{% endif %}
+{% endblock %}

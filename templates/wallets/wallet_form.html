@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>{{ page_title }}</h1>
+</div>
+
+<div class="card form-card">
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label for="{{ form.name.id_for_label }}">Nome</label>
+      {{ form.name }}
+      {% for error in form.name.errors %}<div class="field-errors">{{ error }}</div>{% endfor %}
+    </div>
+
+    <div class="form-group">
+      <label for="{{ form.type.id_for_label }}">Tipo</label>
+      {{ form.type }}
+      {% for error in form.type.errors %}<div class="field-errors">{{ error }}</div>{% endfor %}
+    </div>
+
+    <div class="form-group">
+      <label for="{{ form.initial_balance.id_for_label }}">Saldo inicial (R$)</label>
+      {{ form.initial_balance }}
+      {% if form.initial_balance.help_text %}<div class="help-text">{{ form.initial_balance.help_text }}</div>{% endif %}
+      {% for error in form.initial_balance.errors %}<div class="field-errors">{{ error }}</div>{% endfor %}
+    </div>
+
+    <div class="form-group checkbox-row">
+      {{ form.is_active }}
+      <label for="{{ form.is_active.id_for_label }}">Carteira ativa</label>
+      <div class="help-text">Carteiras inativas não aparecem ao cadastrar transações, mas o histórico é mantido.</div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn">Salvar</button>
+      <a href="{% url 'wallets:wallet_list' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

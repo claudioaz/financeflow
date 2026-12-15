@@ -239,3 +239,15 @@ a:hover { text-decoration: underline; }
 @media (max-width: 900px) {
   .grid-2 { grid-template-columns: 1fr; }
 }
+/* ---------- Carteiras ---------- */
+.total-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.total-label { color: var(--text-muted); font-weight: 600; }
+.total-value { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+.total-value.negative, .wallet-balance.negative { color: var(--danger); }
+
+.wallet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.wallet-card.inactive { opacity: 0.6; }
+.wallet-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.wallet-head h2 { margin: 0; font-size: 1.1rem; }
+.wallet-type { margin: 4px 0 12px; color: var(--text-muted); font-size: 0.9rem; }
+.wallet-balance { margin: 0; font-size: 1.5rem; font-weight: 700; }

@@ -20,7 +20,13 @@
         </a>
                 <a href="{% url 'categories:category_list' %}"
            class="{% if request.resolver_match.app_name == 'categories' %}active{% endif %}">
+           
           <span>🏷️</span> Categorias
+        </a>
+        <a href="{% url 'wallets:wallet_list' %}"
+           class="{% if request.resolver_match.app_name == 'wallets' %}active{% endif %}">
+           
+          <span>💼</span> Carteiras
         </a>
         {# Os demais itens serão adicionados conforme criarmos cada módulo #}
       </nav>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Excluir carteira{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Excluir carteira</h1>
+</div>
+
+<div class="card form-card">
+  <p>Tem certeza de que deseja excluir a carteira <strong>{{ wallet.name }}</strong>?</p>
+  <p class="help-text">
+    Se ela já tiver transações, a exclusão será bloqueada. Nesse caso, prefira desativá-la.
+  </p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions">
+      <button type="submit" class="btn btn-danger">Sim, excluir</button>
+      <a href="{% url 'wallets:wallet_list' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
