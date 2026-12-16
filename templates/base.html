@@ -32,6 +32,10 @@
            class="{% if request.resolver_match.app_name == 'goals' %}active{% endif %}">
           <span>🎯</span> Metas
         </a>
+                <a href="{% url 'reports:overview' %}"
+           class="{% if request.resolver_match.app_name == 'reports' %}active{% endif %}">
+          <span>📈</span> Relatórios
+        </a>
                 <a href="{% url 'categories:category_list' %}"
            class="{% if request.resolver_match.app_name == 'categories' %}active{% endif %}">
            

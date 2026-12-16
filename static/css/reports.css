@@ -1,0 +1,20 @@
+.report-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 16px; align-items: end; }
+.report-filters .form-group { margin-bottom: 0; }
+.report-filters label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 6px; }
+.report-filters .filter-actions { margin: 0; }
+.shortcut-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+.analysis { margin-bottom: 24px; }
+.analysis-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.analysis-list li { display: flex; flex-direction: column; gap: 4px; }
+.analysis-list strong { font-size: 1.2rem; }
+
+.spaced { margin-top: 24px; }
+
+@media (max-width: 1100px) {
+  .analysis-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .analysis-list, .report-filters { grid-template-columns: 1fr; }
+}

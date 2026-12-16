@@ -1,0 +1,6 @@
+<span class="kpi-trend {{ c.tone }}">
+  {% if c.direction == "up" %}▲ {{ c.pct|floatformat:1 }}% vs período anterior
+  {% elif c.direction == "down" %}▼ {{ c.pct|floatformat:1 }}% vs período anterior
+  {% elif c.direction == "flat" %}= Igual ao período anterior
+  {% else %}Sem dados no período anterior{% endif %}
+</span>

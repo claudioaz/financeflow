@@ -1,0 +1,19 @@
+{% if rows %}
+<div class="table-scroll">
+  <table class="table">
+    <thead><tr><th>Categoria</th><th class="num">Total</th><th class="num">%</th><th class="num">Qtde</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.name }}</td>
+        <td class="num">R$ {{ r.total|floatformat:"2g" }}</td>
+        <td class="num">{{ r.pct|floatformat:1 }}%</td>
+        <td class="num">{{ r.count }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="empty">Sem dados no período.</p>
+{% endif %}
