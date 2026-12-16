@@ -1,6 +1,11 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Transações{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/transactions.css' %}">
+{% endblock %}
 
 {% block content %}
 <div class="page-header page-header-row">
@@ -29,22 +34,32 @@
   </div>
 </div>
 
-<form method="get" class="card filter-bar">
+<form method="get" class="card filter-card">
+  <div class="search-row">
+    {{ filter_form.q }}
+    <button type="submit" class="btn">Buscar</button>
+  </div>
+
   {% if filter_form.non_field_errors %}
     <div class="message error">{{ filter_form.non_field_errors.0 }}</div>
   {% endif %}
-  <div class="filter-grid">
-    <div class="form-group">{{ filter_form.q.label_tag }}{{ filter_form.q }}</div>
-    <div class="form-group">{{ filter_form.type.label_tag }}{{ filter_form.type }}</div>
-    <div class="form-group">{{ filter_form.category.label_tag }}{{ filter_form.category }}</div>
-    <div class="form-group">{{ filter_form.wallet.label_tag }}{{ filter_form.wallet }}</div>
-    <div class="form-group">{{ filter_form.date_from.label_tag }}{{ filter_form.date_from }}</div>
-    <div class="form-group">{{ filter_form.date_to.label_tag }}{{ filter_form.date_to }}</div>
-  </div>
-  <div class="form-actions">
-    <button type="submit" class="btn">Filtrar</button>
-    <a href="{% url 'transactions:transaction_list' %}" class="btn btn-secondary">Limpar</a>
-  </div>
+
+  <details class="filter-details" open>
+    <summary>Filtros avançados</summary>
+
+    <div class="filter-grid">
+      <div class="form-group">{{ filter_form.type.label_tag }}{{ filter_form.type }}</div>
+      <div class="form-group">{{ filter_form.category.label_tag }}{{ filter_form.category }}</div>
+      <div class="form-group">{{ filter_form.wallet.label_tag }}{{ filter_form.wallet }}</div>
+      <div class="form-group">{{ filter_form.date_from.label_tag }}{{ filter_form.date_from }}</div>
+      <div class="form-group">{{ filter_form.date_to.label_tag }}{{ filter_form.date_to }}</div>
+    </div>
+
+    <div class="filter-actions">
+      <a href="{% url 'transactions:transaction_list' %}" class="btn btn-secondary">Limpar filtro</a>
+      <button type="submit" class="btn">Filtrar</button>
+    </div>
+  </details>
 </form>
 
 <div class="card table-card">

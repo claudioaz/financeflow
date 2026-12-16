@@ -1,7 +1,13 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
+from django.utils import timezone
+
+from .selectors import build_dashboard, parse_month
 
 
 @login_required
 def home(request):
-    return render(request, "dashboard/home.html")
+    today = timezone.localdate()
+    month_start = parse_month(request.GET.get("mes"), today)
+    context = build_dashboard(request.user, month_start, today)
+    return render(request, "dashboard/home.html", context)

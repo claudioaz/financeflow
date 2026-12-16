@@ -1,0 +1,29 @@
+/* Filtros da página de transações: campos lado a lado */
+.filter-card { margin-bottom: 20px; padding: 20px; }
+
+.search-row { display: flex; gap: 12px; align-items: center; }
+.search-row .form-control { flex: 1; width: auto; border-radius: 999px; padding: 12px 18px; }
+.search-row .btn { border-radius: 999px; padding: 11px 28px; white-space: nowrap; }
+
+.filter-details { margin-top: 16px; }
+.filter-details summary { cursor: pointer; font-weight: 600; color: var(--primary); padding: 6px 0; }
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+.filter-grid .form-group { margin-bottom: 0; }
+.filter-grid label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 6px; }
+
+.filter-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.filter-actions .btn { border-radius: 999px; padding: 10px 24px; }
+
+@media (max-width: 1100px) {
+  .filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .filter-grid { grid-template-columns: 1fr 1fr; }
+  .search-row { flex-wrap: wrap; }
+}

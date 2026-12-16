@@ -1,13 +1,110 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Dashboard{% endblock %}
 
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
 {% block content %}
-<div class="page-header">
-  <h1>Olá, {{ request.user.first_name }}!</h1>
-  <p>Bem-vindo ao FinanceFlow. O dashboard completo será construído na Fase 4.</p>
+<div class="page-header page-header-row">
+  <div>
+    <h1>Olá, {{ request.user.first_name }}!</h1>
+    <p>Resumo de {{ month_start|date:"F \d\e Y" }}.</p>
+  </div>
+  <nav class="month-nav">
+    <a href="?mes={{ prev_month }}" class="btn btn-secondary btn-sm">← Anterior</a>
+    <span class="month-label">{{ month_start|date:"m/Y" }}</span>
+    {% if next_month %}
+      <a href="?mes={{ next_month }}" class="btn btn-secondary btn-sm">Próximo →</a>
+    {% else %}
+      <span class="btn btn-secondary btn-sm disabled">Próximo →</span>
+    {% endif %}
+    {% if not is_current_month %}
+      <a href="{% url 'dashboard:home' %}" class="btn btn-sm">Mês atual</a>
+    {% endif %}
+  </nav>
 </div>
-<div class="card">
-  <p>Autenticação funcionando. Esta é uma página provisória.</p>
+
+<div class="kpi-grid">
+  <div class="card kpi">
+    <span class="kpi-label">Saldo total</span>
+    <span class="kpi-value {% if total_balance < 0 %}expense{% endif %}">R$ {{ total_balance|floatformat:"2g" }}</span>
+    <span class="kpi-trend neutral">Soma das carteiras ativas</span>
+  </div>
+
+  <div class="card kpi">
+    <span class="kpi-label">Receitas do mês</span>
+    <span class="kpi-value income">R$ {{ income|floatformat:"2g" }}</span>
+    {% include "dashboard/_comparison.html" with c=income_cmp %}
+  </div>
+
+  <div class="card kpi">
+    <span class="kpi-label">Despesas do mês</span>
+    <span class="kpi-value expense">R$ {{ expense|floatformat:"2g" }}</span>
+    {% include "dashboard/_comparison.html" with c=expense_cmp %}
+  </div>
+
+  <div class="card kpi">
+    <span class="kpi-label">Economia do mês</span>
+    <span class="kpi-value {% if savings < 0 %}expense{% else %}income{% endif %}">R$ {{ savings|floatformat:"2g" }}</span>
+    {% include "dashboard/_comparison.html" with c=savings_cmp %}
+    {% if savings_rate is not None %}
+      <span class="kpi-extra">Taxa de economia: {{ savings_rate|floatformat:1 }}% da receita</span>
+    {% endif %}
+  </div>
+</div>
+
+<div class="dash-grid">
+  <section class="card">
+    <div class="card-title">
+      <h2>Últimas transações</h2>
+      <a href="{% url 'transactions:transaction_list' %}" class="btn btn-secondary btn-sm">Ver todas</a>
+    </div>
+    {% if latest_transactions %}
+    <div class="table-scroll">
+      <table class="table">
+        <tbody>
+          {% for t in latest_transactions %}
+          <tr>
+            <td>
+              <strong>{{ t.description }}</strong>
+              <div class="help-text">{{ t.date|date:"d/m/Y" }} · {{ t.category.name }} · {{ t.wallet.name }}</div>
+            </td>
+            <td class="num {% if t.type == 'income' %}income{% else %}expense{% endif %}">
+              {% if t.type == 'income' %}+{% else %}−{% endif %} R$ {{ t.amount|floatformat:"2g" }}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="empty">Nenhuma transação registrada ainda.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <h2>Carteiras</h2>
+      <a href="{% url 'wallets:wallet_list' %}" class="btn btn-secondary btn-sm">Gerenciar</a>
+    </div>
+    {% if wallets %}
+    <ul class="wallet-list">
+      {% for wallet in wallets %}
+      <li>
+        <div>
+          <strong>{{ wallet.name }}</strong>
+          <div class="help-text">{{ wallet.get_type_display }}</div>
+        </div>
+        <span class="wallet-amount {% if wallet.balance < 0 %}expense{% endif %}">R$ {{ wallet.balance|floatformat:"2g" }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">Nenhuma carteira ativa. <a href="{% url 'wallets:wallet_create' %}">Crie a primeira</a>.</p>
+    {% endif %}
+  </section>
 </div>
 {% endblock %}
