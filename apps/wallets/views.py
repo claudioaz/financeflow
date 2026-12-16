@@ -7,20 +7,17 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import WalletForm
 from .models import Wallet
-
+from .selectors import wallets_with_balance
 
 @login_required
 def wallet_list(request):
-    wallets = list(Wallet.objects.filter(user=request.user))
-    total_balance = sum(
-        (w.current_balance for w in wallets if w.is_active), Decimal("0.00")
-    )
+    wallets = wallets_with_balance(request.user)
+    total_balance = sum((w.balance for w in wallets if w.is_active), Decimal("0.00"))
     return render(
         request,
         "wallets/wallet_list.html",
         {"wallets": wallets, "total_balance": total_balance},
     )
-
 
 @login_required
 def wallet_create(request):

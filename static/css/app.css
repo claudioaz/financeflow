@@ -297,3 +297,7 @@ a:hover { text-decoration: underline; }
 
 .filter-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
 .filter-actions .btn { border-radius: 999px; padding: 10px 24px; }
+
+/* ---------- Páginas de erro ---------- */
+.error-card { text-align: center; }
+.error-code { font-size: 4rem; font-weight: 800; color: var(--primary); line-height: 1; margin-bottom: 8px; }

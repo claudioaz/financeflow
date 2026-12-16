@@ -31,8 +31,8 @@
       {% endif %}
     </div>
     <p class="wallet-type">{{ wallet.get_type_display }}</p>
-    <p class="wallet-balance {% if wallet.current_balance < 0 %}negative{% endif %}">
-      R$ {{ wallet.current_balance|floatformat:"2g" }}
+    <p class="wallet-balance {% if wallet.balance < 0 %}negative{% endif %}">
+      R$ {{ wallet.balance|floatformat:"2g" }}
     </p>
     <p class="help-text">Saldo inicial: R$ {{ wallet.initial_balance|floatformat:"2g" }}</p>
     <div class="form-actions">

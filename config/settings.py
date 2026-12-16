@@ -170,3 +170,36 @@ LOGOUT_REDIRECT_URL = "accounts:login"
 # Em desenvolvimento, e-mails aparecem no terminal em vez de serem enviados.
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = "FinanceFlow <nao-responda@financeflow.local>"
+
+# ---------------------------------------------------------------------------
+# Segurança
+# ---------------------------------------------------------------------------
+# Valem sempre (desenvolvimento e produção)
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "same-origin"
+X_FRAME_OPTIONS = "DENY"
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 14  # 14 dias
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 3  # link de recuperação vale 3 horas
+
+# Só em produção (DEBUG=False): exige HTTPS
+if not DEBUG:
+    SECURE_SSL_REDIRECT = env_bool("DJANGO_SSL_REDIRECT", default=True)
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 60 * 60 * 24 * 30  # 30 dias; aumente depois de validar
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = False
+    # Atrás de um proxy (Render, Railway, Nginx...), descomente:
+    # SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+    # ---------------------------------------------------------------------------
+# Testes
+# ---------------------------------------------------------------------------
+# Hasher rápido só quando rodamos "manage.py test" (nunca em uso normal).
+import sys
+
+if "test" in sys.argv:
+    PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]

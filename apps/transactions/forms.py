@@ -2,9 +2,10 @@ from django import forms
 
 from apps.categories.models import Category
 from apps.wallets.models import Wallet
-
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from .models import Transaction
-
+from django.db.models import Q
 
 class TransactionForm(forms.ModelForm):
     class Meta:
@@ -27,10 +28,10 @@ class TransactionForm(forms.ModelForm):
         categories = Category.objects.filter(user=user, is_active=True)
         if self.instance.pk:
             wallets = Wallet.objects.filter(user=user).filter(
-                models_q(is_active=True) | models_q(pk=self.instance.wallet_id)
+                Q(is_active=True) | Q(pk=self.instance.wallet_id)
             )
             categories = Category.objects.filter(user=user).filter(
-                models_q(is_active=True) | models_q(pk=self.instance.category_id)
+                Q(is_active=True) | Q(pk=self.instance.category_id)
             )
         self.fields["wallet"].queryset = wallets
         self.fields["category"].queryset = categories
@@ -91,8 +92,3 @@ class TransactionFilterForm(forms.Form):
             raise forms.ValidationError("A data inicial não pode ser posterior à final.")
         return cleaned
 
-
-def models_q(**kwargs):
-    from django.db.models import Q
-
-    return Q(**kwargs)
