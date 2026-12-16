@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ goal.name }}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/goals.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header page-header-row">
+  <div>
+    <h1>{{ goal.name }}</h1>
+    {% if goal.description %}<p>{{ goal.description }}</p>{% endif %}
+  </div>
+  <div class="form-actions">
+    <a href="{% url 'goals:goal_update' goal.pk %}" class="btn btn-secondary">Editar</a>
+    <a href="{% url 'goals:goal_delete' goal.pk %}" class="btn btn-danger">Excluir</a>
+  </div>
+</div>
+
+<div class="card goal-summary">
+  <div class="progress progress-lg" role="progressbar" aria-valuenow="{{ goal.bar_width }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar {% if goal.status == 'completed' %}done{% endif %}" style="width: {{ goal.bar_width }}%"></div>
+  </div>
+  <div class="goal-stats">
+    <div><span class="total-label">Concluído</span><strong class="stat-value">{{ goal.percent|floatformat:1 }}%</strong></div>
+    <div><span class="total-label">Acumulado</span><strong class="stat-value income">R$ {{ goal.accumulated|floatformat:"2g" }}</strong></div>
+    <div><span class="total-label">Valor desejado</span><strong class="stat-value">R$ {{ goal.target_amount|floatformat:"2g" }}</strong></div>
+    <div><span class="total-label">Falta</span><strong class="stat-value">R$ {{ goal.remaining|floatformat:"2g" }}</strong></div>
+    <div><span class="total-label">Prazo</span><strong class="stat-value">{{ goal.deadline|date:"d/m/Y" }}</strong></div>
+    <div><span class="total-label">Status</span>
+      <strong class="stat-value">
+        {% if goal.is_overdue %}Atrasada{% else %}{{ goal.get_status_display }}{% endif %}
+      </strong>
+    </div>
+  </div>
+</div>
+
+<div class="detail-grid">
+  <section class="card">
+    <div class="card-title"><h2>Histórico de contribuições</h2></div>
+    {% if contributions %}
+    <div class="table-scroll">
+      <table class="table">
+        <tbody>
+          {% for c in contributions %}
+          <tr>
+            <td>
+              <strong>{{ c.date|date:"d/m/Y" }}</strong>
+              {% if c.note %}<div class="help-text">{{ c.note }}</div>{% endif %}
+            </td>
+            <td class="num income">+ R$ {{ c.amount|floatformat:"2g" }}</td>
+            <td class="actions-col">
+              <form method="post" action="{% url 'goals:contribution_delete' c.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm">Excluir</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="empty">Nenhuma contribuição ainda.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-title"><h2>Nova contribuição</h2></div>
+    {% if can_contribute %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form-group">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}<div class="field-errors">{{ error }}</div>{% endfor %}
+      </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-block">Registrar contribuição</button>
+    </form>
+    {% else %}
+    <p class="empty">
+      {% if goal.status == 'completed' %}Meta concluída. Para continuar contribuindo, aumente o valor desejado em <a href="{% url 'goals:goal_update' goal.pk %}">Editar</a>.
+      {% else %}Meta cancelada. Reative-a em <a href="{% url 'goals:goal_update' goal.pk %}">Editar</a> para voltar a contribuir.{% endif %}
+    </p>
+    {% endif %}
+  </section>
+</div>
+
+<p><a href="{% url 'goals:goal_list' %}">← Voltar às metas</a></p>
+{% endblock %}

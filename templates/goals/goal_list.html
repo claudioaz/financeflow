@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Metas{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/goals.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header page-header-row">
+  <div>
+    <h1>Metas</h1>
+    <p>Acompanhe o progresso dos seus objetivos.</p>
+  </div>
+  <a href="{% url 'goals:goal_create' %}" class="btn">+ Nova meta</a>
+</div>
+
+{% if ongoing %}
+<div class="goal-grid">
+  {% for goal in ongoing %}{% include "goals/_goal_card.html" %}{% endfor %}
+</div>
+{% elif not finished %}
+<div class="card"><p class="empty">Nenhuma meta criada. Defina seu primeiro objetivo!</p></div>
+{% else %}
+<div class="card"><p class="empty">Nenhuma meta em andamento.</p></div>
+{% endif %}
+
+{% if finished %}
+<h2 class="section-title">Concluídas e canceladas</h2>
+<div class="goal-grid">
+  {% for goal in finished %}{% include "goals/_goal_card.html" %}{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

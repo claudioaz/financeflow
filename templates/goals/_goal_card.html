@@ -1,0 +1,24 @@
+<article class="card goal-card {% if goal.status == 'cancelled' %}inactive{% endif %}">
+  <div class="wallet-head">
+    <h2><a href="{% url 'goals:goal_detail' goal.pk %}">{{ goal.name }}</a></h2>
+    {% if goal.status == 'completed' %}<span class="badge badge-success">Concluída</span>
+    {% elif goal.status == 'cancelled' %}<span class="badge badge-muted">Cancelada</span>
+    {% elif goal.is_overdue %}<span class="badge badge-danger">Atrasada</span>
+    {% else %}<span class="badge badge-info">Em andamento</span>{% endif %}
+  </div>
+
+  <div class="progress" role="progressbar" aria-valuenow="{{ goal.bar_width }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar {% if goal.status == 'completed' %}done{% endif %}" style="width: {{ goal.bar_width }}%"></div>
+  </div>
+
+  <div class="goal-numbers">
+    <span><strong>R$ {{ goal.accumulated|floatformat:"2g" }}</strong> de R$ {{ goal.target_amount|floatformat:"2g" }}</span>
+    <span class="goal-percent">{{ goal.percent|floatformat:1 }}%</span>
+  </div>
+  <p class="help-text">
+    Faltam R$ {{ goal.remaining|floatformat:"2g" }} · Prazo {{ goal.deadline|date:"d/m/Y" }}
+    {% if goal.status == 'active' %}
+      {% if goal.days_left >= 0 %}({{ goal.days_left }} dia{{ goal.days_left|pluralize }}){% else %}(venceu há {{ goal.days_left|cut:"-" }} dia{{ goal.days_left|cut:"-"|pluralize }}){% endif %}
+    {% endif %}
+  </p>
+</article>

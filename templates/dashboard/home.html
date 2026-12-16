@@ -55,7 +55,34 @@
     {% endif %}
   </div>
 </div>
+{{ charts|json_script:"chart-data" }}
 
+<div class="chart-grid">
+  <section class="card">
+    <div class="card-title"><h2>Receitas e despesas</h2><span class="help-text">Últimos 6 meses</span></div>
+    <div class="chart-box"><canvas id="chart-monthly"></canvas></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><h2>Evolução do saldo</h2><span class="help-text">Final de cada mês</span></div>
+    <div class="chart-box"><canvas id="chart-balance"></canvas></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><h2>Despesas por categoria</h2><span class="help-text">{{ month_start|date:"m/Y" }}</span></div>
+    <div class="chart-box"><canvas id="chart-expense-cat"></canvas></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><h2>Receitas por categoria</h2><span class="help-text">{{ month_start|date:"m/Y" }}</span></div>
+    <div class="chart-box"><canvas id="chart-income-cat"></canvas></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><h2>Distribuição entre carteiras</h2><span class="help-text">Saldos positivos</span></div>
+    <div class="chart-box"><canvas id="chart-wallets"></canvas></div>
+  </section>
+</div>
 <div class="dash-grid">
   <section class="card">
     <div class="card-title">
@@ -107,4 +134,9 @@
     {% endif %}
   </section>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/vendor/chart.umd.js' %}"></script>
+<script src="{% static 'js/dashboard-charts.js' %}"></script>
 {% endblock %}
